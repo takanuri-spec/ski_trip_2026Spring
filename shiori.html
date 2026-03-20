@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>たんばらスキーたび しおり 🏔️</title>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&family=Zen+Maru+Gothic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sky: #eef8ff;
+  --snow-white: #ffffff;
+  --powder: #cde9ff;
+  --pink: #ffb7d0;
+  --pink-deep: #ff7fa8;
+  --mint: #82d8be;
+  --berry: #ec5f89;
+  --orange: #ffb057;
+  --yellow: #ffe67d;
+  --purple: #aa99f7;
+  --deep: #2f386d;
+  --wood: #8b6b4a;
+  --cream: #fff8ee;
+  --line: #e9eef8;
+  --shadow: 0 14px 34px rgba(68, 86, 144, 0.14);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family:'M PLUS Rounded 1c','Zen Maru Gothic',sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(255, 196, 214, 0.65), transparent 28%),
+    radial-gradient(circle at top right, rgba(255, 230, 125, 0.55), transparent 24%),
+    linear-gradient(180deg, #dff1ff 0%, #eef8ff 26%, #fff7fb 62%, #ffffff 100%);
+  color:var(--deep);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+body::before {
+  content:'';
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(circle at 10% 22%, rgba(255,255,255,0.8) 0 6px, transparent 7px),
+    radial-gradient(circle at 88% 14%, rgba(255,255,255,0.6) 0 8px, transparent 9px),
+    radial-gradient(circle at 78% 40%, rgba(255,255,255,0.55) 0 5px, transparent 6px),
+    radial-gradient(circle at 16% 76%, rgba(255,255,255,0.55) 0 10px, transparent 11px);
+  pointer-events:none;
+}
+
+/* Falling snow */
+.snowflakes { position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:0; }
+.snowflake {
+  position:absolute;
+  top:-10px;
+  color:#fff;
+  font-size:1.2em;
+  animation: fall linear infinite, sway ease-in-out infinite;
+  opacity:0.7;
+}
+@keyframes fall { to { transform:translateY(105vh); } }
+@keyframes sway { 0%,100%{margin-left:0} 50%{margin-left:30px} }
+
+.container { max-width:680px; margin:0 auto; padding:22px 16px 70px; position:relative; z-index:1; }
+
+/* Title */
+.title-area {
+  text-align:center;
+  padding:18px 0 8px;
+}
+.hero-card {
+  position:relative;
+  overflow:hidden;
+  background:
+    linear-gradient(145deg, rgba(255,255,255,0.94), rgba(255, 248, 252, 0.92)),
+    linear-gradient(135deg, var(--pink), var(--powder));
+  border:4px solid rgba(255,255,255,0.75);
+  border-radius:32px;
+  box-shadow:var(--shadow);
+  padding:26px 18px 20px;
+}
+.hero-card::before,
+.hero-card::after {
+  content:'';
+  position:absolute;
+  border-radius:50%;
+  filter:blur(3px);
+}
+.hero-card::before {
+  width:150px;
+  height:150px;
+  right:-36px;
+  top:-32px;
+  background:rgba(255, 183, 208, 0.32);
+}
+.hero-card::after {
+  width:120px;
+  height:120px;
+  left:-30px;
+  bottom:-28px;
+  background:rgba(130, 216, 190, 0.22);
+}
+.hero-badge-row {
+  display:flex;
+  justify-content:center;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-bottom:14px;
+}
+.hero-badge {
+  background:#fff;
+  border:2px solid rgba(255,255,255,0.7);
+  color:var(--berry);
+  font-size:0.74em;
+  font-weight:800;
+  padding:6px 12px;
+  border-radius:999px;
+  box-shadow:0 8px 16px rgba(236, 95, 137, 0.12);
+}
+.title-area h1 {
+  font-size:2.2em;
+  font-weight:800;
+  background: linear-gradient(135deg, var(--berry), var(--orange), var(--purple), var(--pink-deep));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  line-height:1.22;
+  position:relative;
+}
+.title-area .family {
+  font-size:1.05em;
+  margin-top:10px;
+  font-weight:700;
+}
+.title-area .dates {
+  display:inline-block;
+  margin-top:8px;
+  font-size:0.86em;
+  color:#6b8299;
+  background:rgba(255,255,255,0.75);
+  border-radius:999px;
+  padding:6px 12px;
+}
+.hero-copy {
+  font-size:0.9em;
+  line-height:1.7;
+  color:#5c6f93;
+  margin:14px auto 0;
+  max-width:32em;
+}
+.sparkle {
+  position:absolute;
+  font-size:1.3em;
+  animation: floaty 3.4s ease-in-out infinite;
+}
+.sparkle.left { left:16px; top:14px; }
+.sparkle.right { right:18px; top:18px; animation-delay:1.1s; }
+@keyframes floaty {
+  0%,100% { transform:translateY(0) rotate(-8deg); }
+  50% { transform:translateY(-8px) rotate(8deg); }
+}
+
+.mascot-banner {
+  position:relative;
+  display:grid;
+  grid-template-columns:1.15fr 0.85fr;
+  gap:12px;
+  align-items:stretch;
+  margin:18px 0 0;
+}
+.mascot-panel,
+.hype-panel {
+  background:rgba(255,255,255,0.88);
+  border:2px solid rgba(255,255,255,0.72);
+  border-radius:24px;
+  box-shadow:0 10px 24px rgba(47, 56, 109, 0.08);
+}
+.mascot-panel {
+  padding:10px;
+}
+.mascot-photo {
+  width:100%;
+  border-radius:18px;
+  display:block;
+  aspect-ratio: 4 / 3;
+  object-fit:cover;
+  background:linear-gradient(135deg, #f7fbff, #e6f5ff);
+}
+.photo-label {
+  margin-top:8px;
+  font-size:0.75em;
+  color:#6b8299;
+  font-weight:700;
+}
+.hype-panel {
+  padding:14px 14px 12px;
+  text-align:left;
+}
+.hype-panel h2 {
+  font-size:1em;
+  color:var(--berry);
+  margin-bottom:10px;
+}
+.hype-list {
+  list-style:none;
+  display:grid;
+  gap:8px;
+}
+.hype-list li {
+  font-size:0.82em;
+  line-height:1.5;
+  background:linear-gradient(135deg, #fff6cb, #ffe6f0);
+  border-radius:14px;
+  padding:8px 10px;
+}
+.hype-meter {
+  margin-top:12px;
+  background:linear-gradient(90deg, var(--yellow), var(--orange), var(--pink-deep));
+  border-radius:999px;
+  padding:4px;
+}
+.hype-meter span {
+  display:block;
+  text-align:center;
+  background:rgba(255,255,255,0.88);
+  border-radius:999px;
+  padding:6px 10px;
+  font-size:0.75em;
+  font-weight:800;
+  color:var(--berry);
+}
+
+/* Character intro */
+.chara-intro {
+  background:rgba(255,255,255,0.92);
+  border-radius:28px;
+  padding:20px;
+  margin:22px 0;
+  box-shadow:var(--shadow);
+  text-align:center;
+  border:3px solid rgba(255,255,255,0.7);
+}
+.chara-intro h2 { font-size:1.08em; color:var(--berry); margin-bottom:8px; }
+.chara-row { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:12px; margin:14px 0 8px; }
+.chara-card {
+  background:linear-gradient(180deg, #fff, #f8fcff);
+  border-radius:22px;
+  padding:12px 12px 14px;
+  text-align:center;
+  box-shadow:0 10px 20px rgba(47, 56, 109, 0.08);
+  border:1px solid var(--line);
+}
+.chara-card img {
+  width:100%;
+  height:140px;
+  object-fit:cover;
+  border-radius:16px;
+  background:linear-gradient(135deg, #edf7ff, #fff5f8);
+}
+.chara-card .emoji { font-size:2.1em; }
+.chara-card .name { font-weight:700; font-size:0.9em; margin-top:4px; }
+.chara-card .desc { font-size:0.74em; color:#6b8299; margin-top:5px; line-height:1.5; }
+
+.mission-board {
+  display:grid;
+  grid-template-columns:repeat(3, minmax(0, 1fr));
+  gap:10px;
+  margin:22px 0;
+}
+.mission {
+  background:linear-gradient(160deg, rgba(255,255,255,0.94), rgba(255,247,252,0.96));
+  border-radius:22px;
+  padding:14px 12px;
+  text-align:center;
+  box-shadow:0 10px 20px rgba(47, 56, 109, 0.08);
+  border:1px solid rgba(255,255,255,0.9);
+}
+.mission .icon {
+  font-size:1.8em;
+  margin-bottom:4px;
+}
+.mission .label {
+  font-size:0.8em;
+  font-weight:800;
+  color:var(--berry);
+}
+.mission .sub {
+  font-size:0.72em;
+  color:#6b8299;
+  margin-top:4px;
+  line-height:1.45;
+}
+
+/* Day cards */
+.day-card {
+  background:rgba(255,255,255,0.94);
+  border-radius:28px;
+  margin:20px 0;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+  border:3px solid rgba(255,255,255,0.72);
+}
+.day-card-header {
+  padding:16px 18px;
+  color:#fff;
+  font-weight:800;
+  font-size:1.1em;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.day1 .day-card-header { background:linear-gradient(135deg, var(--pink-deep), var(--orange)); }
+.day2 .day-card-header { background:linear-gradient(135deg, var(--powder), var(--mint)); color:var(--deep); }
+.day3 .day-card-header { background:linear-gradient(135deg, var(--purple), var(--berry)); }
+
+.day-card-body { padding:16px 18px; }
+
+.event {
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+  padding:10px 0;
+  border-bottom:1px dashed #e8eef3;
+}
+.event:last-child { border-bottom:none; }
+.event-icon {
+  font-size:1.8em;
+  flex-shrink:0;
+  width:44px;
+  text-align:center;
+  filter:drop-shadow(0 4px 8px rgba(47, 56, 109, 0.1));
+}
+.event-text h3 { font-size:0.95em; font-weight:700; }
+.event-text p { font-size:0.82em; color:#5a7a94; margin-top:2px; line-height:1.5; }
+.event-text .highlight {
+  display:inline-block;
+  background:linear-gradient(135deg, #fff4b6, #ffe7c7);
+  border-radius:999px;
+  padding:5px 10px;
+  font-size:0.8em;
+  font-weight:700;
+  color:#d98618;
+  margin-top:6px;
+}
+
+/* Quiz/Fun */
+.fun-box {
+  background:linear-gradient(135deg, #fff7c7, #ffe2ed 72%);
+  border-radius:28px;
+  padding:18px;
+  margin:20px 0;
+  text-align:center;
+  box-shadow:var(--shadow);
+  border:3px solid rgba(255,255,255,0.72);
+}
+.fun-box h2 { font-size:1.05em; color:var(--orange); margin-bottom:10px; }
+.fun-box .q { font-size:0.9em; margin:8px 0; }
+.fun-box .a { font-size:0.82em; color:#8b6b4a; font-style:italic; }
+
+/* Packing list */
+.packing {
+  background:rgba(255,255,255,0.94);
+  border-radius:28px;
+  padding:18px;
+  margin:20px 0;
+  box-shadow:var(--shadow);
+  border:3px solid rgba(255,255,255,0.72);
+}
+.packing h2 { font-size:1.05em; color:var(--mint); margin-bottom:10px; text-align:center; }
+.pack-grid { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+.pack-item { font-size:0.85em; padding:4px 0; }
+.pack-item::before { content:'☐ '; font-weight:700; color:var(--mint); }
+
+/* Stamps */
+.stamp-section {
+  background:rgba(255,255,255,0.94);
+  border-radius:28px;
+  padding:18px;
+  margin:20px 0;
+  box-shadow:var(--shadow);
+  text-align:center;
+  border:3px solid rgba(255,255,255,0.72);
+}
+.stamp-section h2 { font-size:1.05em; color:var(--purple); margin-bottom:10px; }
+.stamp-row { display:flex; justify-content:center; gap:10px; flex-wrap:wrap; }
+.stamp {
+  width:80px; height:80px;
+  border:3px dashed #ffb9cf;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:0.65em;
+  color:#c4879b;
+  text-align:center;
+  line-height:1.2;
+  background:linear-gradient(180deg, #fff, #fff8fb);
+}
+
+.source-note {
+  font-size:0.7em;
+  color:#91a0b7;
+  margin-top:10px;
+  line-height:1.5;
+}
+
+footer { text-align:center; font-size:0.78em; color:#7e8ca6; margin-top:34px; line-height:1.6; }
+
+@media (max-width: 640px) {
+  .title-area h1 { font-size:1.86em; }
+  .mascot-banner,
+  .mission-board,
+  .chara-row,
+  .pack-grid { grid-template-columns:1fr; }
+  .hero-card { padding:22px 16px 18px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Snow effect -->
+<div class="snowflakes" aria-hidden="true">
+  <script>
+    const c = document.querySelector('.snowflakes');
+    for(let i=0;i<25;i++){
+      const s=document.createElement('div');
+      s.className='snowflake';
+      s.textContent=['❄','❅','✻','•'][Math.floor(Math.random()*4)];
+      s.style.left=Math.random()*100+'%';
+      s.style.fontSize=(0.6+Math.random()*1.2)+'em';
+      s.style.animationDuration=(5+Math.random()*10)+'s,'+(2+Math.random()*3)+'s';
+      s.style.animationDelay=Math.random()*10+'s';
+      s.style.opacity=0.3+Math.random()*0.5;
+      c.appendChild(s);
+    }
+  </script>
+</div>
+
+<div class="container">
+
+<!-- Title -->
+<div class="title-area">
+  <div class="hero-card">
+    <div class="sparkle left">✨</div>
+    <div class="sparkle right">💖</div>
+    <div class="hero-badge-row">
+      <span class="hero-badge">ゆるキャラ遠征</span>
+      <span class="hero-badge">いちご×スキー</span>
+      <span class="hero-badge">ごほうび多め</span>
+    </div>
+    <h1>🏔️ たんばらスキーたび<br>しおり 2026</h1>
+    <div class="family">まつい家のぼうけん！🚗💨</div>
+    <div class="dates">3/30（月）→ 4/1（水）｜3泊4日</div>
+    <p class="hero-copy">
+      いちごを食べて、雪であそんで、かわいい地元キャラにも会いにいく、
+      ごきげん全開の春スキートリップ！
+    </p>
+
+    <div class="mascot-banner">
+      <div class="mascot-panel">
+        <img class="mascot-photo" src="https://www.city.numata.gunma.jp/_res/projects/default_project/_page_/001/000/016/numatanchitop.jpg" alt="沼田市のキャラクター ぬまたんち" referrerpolicy="no-referrer">
+        <div class="photo-label">ぬまたんちが旅の応援団！🌲</div>
+      </div>
+      <div class="hype-panel">
+        <h2>きょうのテンション</h2>
+        <ul class="hype-list">
+          <li>🍓 あまいいちごを現地でぱくっ</li>
+          <li>⛷️ 雪の上をびゅーん！</li>
+          <li>🍕 宿ごはんとビンゴで大当たり気分</li>
+        </ul>
+        <div class="hype-meter"><span>ワクワク 120%</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Character Intro -->
+<div class="chara-intro">
+  <h2>✨ 今回の旅のなかまたち ✨</h2>
+  <p style="font-size:0.82em; color:#6b8299;">沼田市と川場村のマスコットキャラクターだよ！</p>
+  <div class="chara-row">
+    <div class="chara-card">
+      <img src="https://www.city.numata.gunma.jp/_res/projects/default_project/_page_/001/000/016/numatanchitop.jpg" alt="ぬまたんち" referrerpolicy="no-referrer">
+      <div class="name">ぬまたんち</div>
+      <div class="desc">ぬっくん・まっくん・たっくんの3人組。<br>この旅のご当地スター！</div>
+    </div>
+    <div class="chara-card" style="background:linear-gradient(180deg, #fffdf7, #fff4ea);">
+      <img src="https://www.zck.or.jp/uploaded/image/10796.jpg" alt="川場村のマスコット かわたん" referrerpolicy="no-referrer">
+      <div class="name">かわたん</div>
+      <div class="desc">川場村のお米の妖精。<br>帽子は武尊山、アクセは果物たっぷり！</div>
+    </div>
+  </div>
+  <p style="font-size:0.78em; margin-top:8px;">3人あわせて「<strong>ぬ・ま・た</strong>」！ → <strong>ぬまたんち</strong> だよ 🎉</p>
+  <div class="source-note">画像は沼田市公式ページ・全国町村会「ご当地キャラじまん」の掲載画像を参照しています。</div>
+</div>
+
+<div class="mission-board">
+  <div class="mission">
+    <div class="icon">📸</div>
+    <div class="label">ミッション1</div>
+    <div class="sub">かわいい場面を3つ以上<br>写真にのこす！</div>
+  </div>
+  <div class="mission">
+    <div class="icon">🍓</div>
+    <div class="label">ミッション2</div>
+    <div class="sub">いちごの「あまっ！」を<br>全員で言う！</div>
+  </div>
+  <div class="mission">
+    <div class="icon">🎁</div>
+    <div class="label">ミッション3</div>
+    <div class="sub">ビンゴかおみやげで<br>ときめきゲット！</div>
+  </div>
+</div>
+
+<!-- Day 1 -->
+<div class="day-card day1">
+  <div class="day-card-header">
+    <span>🚗</span> DAY 1 ─ 3/30（月）出発だ！
+  </div>
+  <div class="day-card-body">
+    <div class="event">
+      <div class="event-icon">🚙</div>
+      <div class="event-text">
+        <h3>8:30 しゅっぱ〜つ！</h3>
+        <p>下北沢からレンタカーで群馬県へ！<br>高速道路で約2時間半のドライブ 🎵</p>
+      </div>
+    </div>
+    <div class="event">
+      <div class="event-icon">🍓</div>
+      <div class="event-text">
+        <h3>11:30 いちご狩り 🍓✨</h3>
+        <p><strong>果実の里 原田農園</strong>で30分食べ放題！<br>群馬の特別な品種「やよいひめ」と「かおり野」が食べられるよ！</p>
+        <div class="highlight">🌟 ぬっくんポイント：午前中のいちごが一番あまいよ！</div>
+      </div>
+    </div>
+    <div class="event">
+      <div class="event-icon">🐷</div>
+      <div class="event-text">
+        <h3>12:15 とんかつストリートでランチ！</h3>
+        <p>沼田名物「<strong>とんかつ街道</strong>」！<br>群馬のブランド豚で作ったサクサクとんかつ 🤤</p>
+        <div class="highlight">🌟 たっくんメモ：岩塩で食べると豚の甘みが最高！</div>
+      </div>
+    </div>
+    <div class="event">
+      <div class="event-icon">🛍️</div>
+      <div class="event-text">
+        <h3>13:30 道の駅 川場田園プラザ</h3>
+        <p>全国No.1の道の駅！🏆<br>焼きたてパン、ピザ、ジェラート、アスレチック…<br>かわたんグッズもあるよ！</p>
+        <div class="highlight">🌟 かわたん情報：「雪ほたか」おにぎりは絶品🍙</div>
+      </div>
+    </div>
+    <div class="event">
+      <div class="event-icon">🏠</div>
+      <div class="event-text">
+        <h3>16:00 おやどに到着！</h3>
+        <p><strong>It's Tea-time!</strong> たんばら高原<br>ゆうごはんは… ローストビーフ🥩＋ピザ食べ放題🍕＋ハーゲンダッツ🍨<br>食後は <strong>ビンゴ大会</strong> で商品ゲット!?</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Day 2 -->
+<div class="day-card day2">
+  <div class="day-card-header">
+    <span>⛷️</span> DAY 2 ─ 3/31（火）スキー！
+  </div>
+  <div class="day-card-body">
+    <div class="event">
+      <div class="event-icon">🥐</div>
+      <div class="event-text">
+        <h3>あさごはん</h3>
+        <p>フランスパン＋45cmのでっかいソーセージ🌭＋オムレット</p>
+      </div>
+    </div>
+    <div class="event">
+      <div class="event-icon">⛷️</div>
+      <div class="event-text">
+        <h3>いちにちスキー＆スノボ！</h3>
+        <p><strong>たんばらスキーパーク</strong>でまるまる1日⛰️<br>レンタルは子供は全部タダ！<br>スキーもスノボもOK 🏂</p>
+        <div class="highlight">🌟 まっくんTips：ゴーグルとてぶくろもレンタルできるよ</div>
+      </div>
+    </div>
+    <div class="event">
+      <div class="event-icon">🍕</div>
+      <div class="event-text">
+        <h3>ゆうごはん（おやど）</h3>
+        <p>今日もピザ食べ放題＆ビンゴ！2日目はリベンジだ 🎰</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Day 3 -->
+<div class="day-card day3">
+  <div class="day-card-header">
+    <span>🍣</span> DAY 3 ─ 4/1（水）スキー→帰宅
+  </div>
+  <div class="day-card-body">
+    <div class="event">
+      <div class="event-icon">⛷️</div>
+      <div class="event-text">
+        <h3>午前〜午後 最後のスキー！</h3>
+        <p>たんばらラストラン！思いっきりすべろう 💨</p>
+      </div>
+    </div>
+    <div class="event">
+      <div class="event-icon">🚗</div>
+      <div class="event-text">
+        <h3>夕方 チェックアウト → 帰路</h3>
+        <p>関越道に乗って東京方面へ 🏙️</p>
+      </div>
+    </div>
+    <div class="event">
+      <div class="event-icon">🍣</div>
+      <div class="event-text">
+        <h3>ゆうごはん Pasar三芳 🍣</h3>
+        <p>高速道路のおしゃれ休憩所で<br><strong>豊洲市場のにぎり寿司</strong>！🐟<br>3日間お肉つづきだったからさっぱりおすし 🎉</p>
+      </div>
+    </div>
+    <div class="event">
+      <div class="event-icon">🏠</div>
+      <div class="event-text">
+        <h3>夜 おうち到着！</h3>
+        <p>おつかれさま〜！たのしかったね 🌙✨</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Fun quiz -->
+<div class="fun-box">
+  <h2>🧠 旅のクイズ！</h2>
+  <div class="q">Q1. 「ぬまたんち」の3人の名前をあわせると何になる？</div>
+  <div class="a">▶ ぬっくん＋まっくん＋たっくん ＝「ぬ・ま・た」→ 沼田！</div>
+  <div class="q" style="margin-top:12px;">Q2. かわたんの帽子は何をあらわしている？</div>
+  <div class="a">▶ 日本百名山の「武尊山（ほたかやま）」🏔️</div>
+  <div class="q" style="margin-top:12px;">Q3. 川場田園プラザのお米「雪ほたか」は何年連続金賞？</div>
+  <div class="a">▶ 5年連続！🥇 お米コンクール総合部門</div>
+  <div class="q" style="margin-top:12px;">Q4. 群馬のいちご「やよいひめ」の名前の由来は？</div>
+  <div class="a">▶ 3月（弥生）に一番おいしくなるから！🍓</div>
+</div>
+
+<!-- Packing checklist -->
+<div class="packing">
+  <h2>🎒 もちものチェックリスト</h2>
+  <div class="pack-grid">
+    <div class="pack-item">スキーウェア（レンタル可）</div>
+    <div class="pack-item">てぶくろ（レンタル可）</div>
+    <div class="pack-item">ゴーグル（レンタル可）</div>
+    <div class="pack-item">ネックウォーマー</div>
+    <div class="pack-item">ヒートテック</div>
+    <div class="pack-item">くつした（厚手）</div>
+    <div class="pack-item">着がえ</div>
+    <div class="pack-item">パジャマ</div>
+    <div class="pack-item">日やけ止め ☀️</div>
+    <div class="pack-item">リップクリーム</div>
+    <div class="pack-item">じゅうでんき</div>
+    <div class="pack-item">おかし 🍬</div>
+    <div class="pack-item">トランプ / UNO</div>
+    <div class="pack-item">カメラ 📸</div>
+  </div>
+</div>
+
+<!-- Stamp rally -->
+<div class="stamp-section">
+  <h2>🏅 おもいでスタンプ</h2>
+  <p style="font-size:0.8em; color:#6b8299; margin-bottom:12px;">たいけんしたらスタンプをおそう！</p>
+  <div class="stamp-row">
+    <div class="stamp">🍓<br>いちご<br>狩り</div>
+    <div class="stamp">🐷<br>とんかつ<br>街道</div>
+    <div class="stamp">🛍️<br>川場<br>プラザ</div>
+    <div class="stamp">⛷️<br>スキー<br>Day1</div>
+    <div class="stamp">🏂<br>スキー<br>Day2</div>
+    <div class="stamp">🍣<br>Pasar<br>おすし</div>
+  </div>
+</div>
+
+<footer>🌲 ぬまたんち＆かわたんといっしょに、たのしいたびをぜんぶ回収しよう！ 🍚💖</footer>
+
+</div>
+</body>
+</html>

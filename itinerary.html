@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>たんばらスキー旅行 2026 — 旅程詳細</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;600;700&family=M+PLUS+Rounded+1c:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --snow: #f0f4f8;
+  --ice: #dce8f0;
+  --deep: #1a3a5c;
+  --accent: #e8594f;
+  --forest: #2d6a4f;
+  --gold: #d4a843;
+  --card-bg: #ffffff;
+  --shadow: 0 2px 12px rgba(26,58,92,0.08);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Noto Sans JP',sans-serif; background:var(--snow); color:var(--deep); line-height:1.7; }
+.container { max-width:820px; margin:0 auto; padding:24px 16px 60px; }
+header { text-align:center; padding:40px 0 20px; }
+header h1 { font-family:'M PLUS Rounded 1c',sans-serif; font-size:1.8em; color:var(--deep); letter-spacing:0.04em; }
+header p.sub { font-size:0.9em; color:#6b8299; margin-top:4px; }
+.badge-row { display:flex; gap:8px; justify-content:center; margin:16px 0; flex-wrap:wrap; }
+.badge { display:inline-block; padding:4px 14px; border-radius:20px; font-size:0.78em; font-weight:600; }
+.badge-blue { background:#dce8f0; color:var(--deep); }
+.badge-red { background:#fde8e6; color:var(--accent); }
+.badge-green { background:#e0f0e8; color:var(--forest); }
+
+/* Reservation cards */
+.res-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:20px 0; }
+@media(max-width:600px){ .res-grid{grid-template-columns:1fr;} }
+.res-card { background:var(--card-bg); border-radius:12px; padding:18px; box-shadow:var(--shadow); border-left:4px solid var(--deep); }
+.res-card h3 { font-size:0.85em; color:#6b8299; margin-bottom:8px; text-transform:uppercase; letter-spacing:0.06em; }
+.res-card .val { font-weight:600; font-size:1em; }
+.res-card .detail { font-size:0.82em; color:#6b8299; margin-top:2px; }
+.res-card a { color:var(--accent); text-decoration:none; font-size:0.82em; }
+.res-card a:hover { text-decoration:underline; }
+
+/* Day blocks */
+.day-block { margin:32px 0 0; }
+.day-header { display:flex; align-items:center; gap:12px; margin-bottom:14px; }
+.day-num { background:var(--deep); color:#fff; width:44px; height:44px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:1.1em; flex-shrink:0; }
+.day-header h2 { font-size:1.15em; }
+.day-header .date { font-size:0.82em; color:#6b8299; }
+
+.timeline { position:relative; padding-left:28px; }
+.timeline::before { content:''; position:absolute; left:10px; top:0; bottom:0; width:2px; background:var(--ice); }
+.tl-item { position:relative; margin-bottom:18px; }
+.tl-item::before { content:''; position:absolute; left:-22px; top:6px; width:10px; height:10px; border-radius:50%; border:2px solid var(--deep); background:#fff; }
+.tl-item.active::before { background:var(--accent); border-color:var(--accent); }
+.tl-time { font-size:0.78em; font-weight:600; color:var(--accent); }
+.tl-title { font-weight:600; font-size:0.95em; margin:2px 0; }
+.tl-desc { font-size:0.82em; color:#5a7a94; }
+.tl-desc a { color:var(--accent); text-decoration:none; }
+.tl-desc a:hover { text-decoration:underline; }
+
+/* Contact table */
+.contact-section { margin-top:36px; }
+.contact-section h2 { font-size:1.1em; margin-bottom:12px; border-bottom:2px solid var(--ice); padding-bottom:6px; }
+table.contacts { width:100%; border-collapse:collapse; font-size:0.85em; }
+table.contacts th { text-align:left; background:var(--ice); padding:8px 10px; font-weight:600; }
+table.contacts td { padding:8px 10px; border-bottom:1px solid var(--ice); }
+table.contacts a { color:var(--accent); text-decoration:none; }
+
+/* Todo */
+.todo-section { margin-top:28px; background:#fff8e6; border-radius:12px; padding:18px; border-left:4px solid var(--gold); }
+.todo-section h3 { font-size:0.95em; color:var(--gold); margin-bottom:8px; }
+.todo-section ul { list-style:none; padding:0; }
+.todo-section li { padding:4px 0; font-size:0.88em; }
+.todo-section li::before { content:'☐ '; color:var(--gold); font-weight:700; }
+
+footer { text-align:center; margin-top:40px; font-size:0.75em; color:#9ab; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <h1>⛷ たんばらスキー旅行 2026</h1>
+  <p class="sub">3/30（月）〜 4/2（木）｜家族5人</p>
+  <div class="badge-row">
+    <span class="badge badge-blue">3泊4日</span>
+    <span class="badge badge-red">たんばらスキーパーク</span>
+    <span class="badge badge-green">群馬県沼田市</span>
+  </div>
+</header>
+
+<!-- ===== 予約一覧 ===== -->
+<h2 style="font-size:1.05em; margin-bottom:10px;">📋 予約一覧</h2>
+
+<div class="res-grid">
+  <div class="res-card">
+    <h3>🏨 宿泊</h3>
+    <div class="val">It's Tea-time!</div>
+    <div class="detail">予約番号：RYa0m5iy6k（楽天トラベル）</div>
+    <div class="detail">IN 3/30 16:00 → OUT 4/1</div>
+    <div class="detail">大人4＋小学生1 ／ ラビット（UB付）</div>
+    <div class="detail">73,500円（税込・カード済）</div>
+    <div class="detail">TEL：<a href="tel:07090038880">070-9003-8880</a></div>
+    <a href="https://maps.google.com/?q=36.801,139.069" target="_blank">📍 Google Map</a>
+  </div>
+
+  <div class="res-card">
+    <h3>🚗 レンタカー</h3>
+    <div class="val">ニッポンレンタカー 下北沢駅前</div>
+    <div class="detail">予約番号：L46427</div>
+    <div class="detail">出発 3/30 8:00 → 返却 4/2 9:00</div>
+    <div class="detail">ミドル／ラージ｜安心コース｜スタッドレス込</div>
+    <div class="detail">39,820円（税込・カード済）</div>
+    <a href="https://sasp.mapion.co.jp/b/nrs/attr?t=attr_con&poi_code=510721" target="_blank">📍 店舗地図</a>
+  </div>
+
+  <div class="res-card">
+    <h3>🍓 いちご狩り</h3>
+    <div class="val">果実の里 原田農園</div>
+    <div class="detail">予約ID：4615191（アソビュー）</div>
+    <div class="detail">3/30（月）11:30〜 ／ 30分食べ放題</div>
+    <div class="detail">5名 × 1,650円 ＝ 8,250円（カード済）</div>
+    <div class="detail">キャンセル：前日17時以降 100%</div>
+    <a href="https://maps.google.com/?q=果実の里+原田農園+群馬県沼田市" target="_blank">📍 Google Map</a>
+  </div>
+
+  <div class="res-card" style="border-left-color:var(--forest);">
+    <h3>💰 費用サマリー</h3>
+    <div class="detail">宿泊：73,500円</div>
+    <div class="detail">レンタカー：39,820円</div>
+    <div class="detail">いちご狩り：8,250円</div>
+    <div class="detail" style="border-top:1px solid var(--ice); margin-top:6px; padding-top:6px;"><strong>確定分合計：121,570円</strong></div>
+    <div class="detail" style="color:var(--forest);">※リフト券・レンタル・食事・高速代は別途</div>
+  </div>
+</div>
+
+<!-- ===== Day 1 ===== -->
+<div class="day-block">
+  <div class="day-header">
+    <div class="day-num">1</div>
+    <div><h2>移動 → いちご狩り → ランチ → 観光</h2><span class="date">3/30（月）</span></div>
+  </div>
+  <div class="timeline">
+    <div class="tl-item active">
+      <div class="tl-time">8:30</div>
+      <div class="tl-title">下北沢 ニッポンレンタカー出発</div>
+      <div class="tl-desc">環七→練馬IC→関越道→沼田IC（約2.5〜3h）</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-time">11:00頃</div>
+      <div class="tl-title">沼田IC着</div>
+      <div class="tl-desc">原田農園はICから車2分</div>
+    </div>
+    <div class="tl-item active">
+      <div class="tl-time">11:30 – 12:00</div>
+      <div class="tl-title">🍓 原田農園 いちご狩り</div>
+      <div class="tl-desc">30分食べ放題（やよいひめ・かおり野）<br>
+        <a href="https://maps.google.com/?q=果実の里+原田農園" target="_blank">📍Map</a>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-time">12:15 – 13:15</div>
+      <div class="tl-title">🐷 とんかつ街道でランチ</div>
+      <div class="tl-desc">
+        トミタ（老舗・景色◎）or 金重（熟成白とんかつ）※当日決め<br>
+        トミタ TEL：<a href="tel:0278242638">0278-24-2638</a> ｜ 金重 TEL：<a href="tel:0278222421">0278-22-2421</a><br>
+        <a href="https://maps.google.com/?q=とんかつトミタ+沼田" target="_blank">📍トミタMap</a> ／
+        <a href="https://maps.google.com/?q=とんかつ金重+沼田" target="_blank">📍金重Map</a>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-time">13:30 – 15:30</div>
+      <div class="tl-title">🛍 道の駅 川場田園プラザ</div>
+      <div class="tl-desc">
+        スイーツ食べ歩き・お土産・パン工房・子供向け遊具<br>
+        全国道の駅グランプリ1位<br>
+        <a href="https://maps.google.com/?q=道の駅+川場田園プラザ" target="_blank">📍Map</a> ／ <a href="https://denenplaza.co.jp/" target="_blank">🌐公式</a>
+      </div>
+    </div>
+    <div class="tl-item active">
+      <div class="tl-time">16:00</div>
+      <div class="tl-title">🏠 宿チェックイン It's Tea-time!</div>
+      <div class="tl-desc">
+        ※到着日9時〜受付開始。荷物預かりOK<br>
+        駐車して徒歩でスキーパークへ行ける
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-time">夕食</div>
+      <div class="tl-title">🍕 宿ディナー</div>
+      <div class="tl-desc">ローストビーフ1kg＋ピザ食べ放題＋パスタ＋カレー＋ハーゲンダッツ → ビンゴ大会</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Day 2 ===== -->
+<div class="day-block">
+  <div class="day-header">
+    <div class="day-num">2</div>
+    <div><h2>スキー終日</h2><span class="date">3/31（火）</span></div>
+  </div>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-time">朝</div>
+      <div class="tl-title">🥐 朝食（宿）</div>
+      <div class="tl-desc">フランスパン・リングイッサ（巨大ソーセージ）・オムレット</div>
+    </div>
+    <div class="tl-item active">
+      <div class="tl-time">9:00 –</div>
+      <div class="tl-title">⛷ たんばらスキーパーク 終日</div>
+      <div class="tl-desc">
+        リフト券：宿で割引購入（定価の2〜3割引）<br>
+        レンタル：子供は一式無料 ／ 大人 板+靴2,000円＋ウェア2,000円/人日<br>
+        <a href="https://www.tambara.co.jp/" target="_blank">🌐公式</a> ／
+        <a href="https://maps.google.com/?q=たんばらスキーパーク" target="_blank">📍Map</a>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-time">夕食</div>
+      <div class="tl-title">🍕 宿ディナー</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Day 3 ===== -->
+<div class="day-block">
+  <div class="day-header">
+    <div class="day-num">3</div>
+    <div><h2>スキー → チェックアウト → 帰路</h2><span class="date">4/1（水）</span></div>
+  </div>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-time">朝</div>
+      <div class="tl-title">🥐 朝食（宿）</div>
+    </div>
+    <div class="tl-item active">
+      <div class="tl-time">午前〜午後</div>
+      <div class="tl-title">⛷ たんばらスキーパーク</div>
+      <div class="tl-desc">※翌日空室なら夕刻チェックアウト可（要確認）</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-time">夕方</div>
+      <div class="tl-title">チェックアウト → 沼田IC → 関越道</div>
+    </div>
+    <div class="tl-item active">
+      <div class="tl-time">夕食</div>
+      <div class="tl-title">🍣 Pasar三芳（関越道上り）</div>
+      <div class="tl-desc">
+        豊洲市場直送の握り寿司 ／ さっぱり和食系<br>
+        練馬ICの手前、帰宅直前の最後のPA<br>
+        <a href="https://www.driveplaza.com/sapa/1800/1800011/1/" target="_blank">🌐公式</a> ／
+        <a href="https://maps.google.com/?q=三芳パーキングエリア+上り" target="_blank">📍Map</a>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-time">夜</div>
+      <div class="tl-title">🏠 帰宅</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Day 4 ===== -->
+<div class="day-block">
+  <div class="day-header">
+    <div class="day-num">4</div>
+    <div><h2>レンタカー返却</h2><span class="date">4/2（木）</span></div>
+  </div>
+  <div class="timeline">
+    <div class="tl-item active">
+      <div class="tl-time">9:00まで</div>
+      <div class="tl-title">🚗 下北沢駅前 ニッポンレンタカー返却</div>
+      <div class="tl-desc"><a href="https://sasp.mapion.co.jp/b/nrs/attr?t=attr_con&poi_code=510721" target="_blank">📍店舗地図</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 連絡先 ===== -->
+<div class="contact-section">
+  <h2>📞 連絡先一覧</h2>
+  <table class="contacts">
+    <tr><th>施設</th><th>電話番号</th><th>備考</th></tr>
+    <tr><td>It's Tea-time!（宿）</td><td><a href="tel:07090038880">070-9003-8880</a></td><td>到着遅れ連絡必須</td></tr>
+    <tr><td>ニッポンレンタカー 下北沢</td><td><a href="tel:0334130919">03-3413-0919</a></td><td></td></tr>
+    <tr><td>原田農園</td><td><a href="tel:0278222800">0278-22-2800</a></td><td>いちご狩り</td></tr>
+    <tr><td>とんかつトミタ</td><td><a href="tel:0278242638">0278-24-2638</a></td><td>月曜営業要確認</td></tr>
+    <tr><td>とんかつ金重</td><td><a href="tel:0278222421">0278-22-2421</a></td><td>月曜定休の可能性</td></tr>
+    <tr><td>道の駅 川場田園プラザ</td><td><a href="tel:0278523711">0278-52-3711</a></td><td></td></tr>
+    <tr><td>たんばらスキーパーク</td><td><a href="tel:0278235766">0278-23-5766</a></td><td></td></tr>
+    <tr><td>楽天トラベル緊急</td><td><a href="tel:05052134766">050-5213-4766</a></td><td>9:00-18:00</td></tr>
+  </table>
+</div>
+
+<!-- ===== TODO ===== -->
+<div class="todo-section">
+  <h3>✅ 出発前やること</h3>
+  <ul>
+    <li>とんかつトミタ or 金重の月曜営業を電話で確認</li>
+    <li>高速道路料金をETCカードで準備</li>
+    <li>防寒着・ゴーグル・手袋（レンタルもあり）</li>
+    <li>スマホ充電ケーブル・車載用</li>
+    <li>現金少々（宿の飲み物100円〜、酒原価程度）</li>
+  </ul>
+</div>
+
+<footer>末井家 たんばらスキー旅行 2026 ─ generated by Claude</footer>
+
+</div>
+</body>
+</html>
